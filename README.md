@@ -1,72 +1,84 @@
 # Health Agent System
 
-A comprehensive multi-agent system for health assistance, built using Google's Agent Development Kit (ADK).
+[![Python](https://img.shields.io/badge/python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-## Quick Start
+A multi-agent health assistant built with Google’s Agent Development Kit (ADK). A coordinator routes questions to nutrition, fitness, medical, and mental-wellness sub-agents.
 
-1. Install the required dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+## Overview
 
-2. Set up your Google API key:
-   ```
-   python setup_api_key.py
-   ```
-   This script will prompt you to enter your Google API key and update the .env file.
-
-3. Run the health agent system:
-
-   **Option 1**: Using the Python module directly:
-   ```
-   python -m health_agent
-   ```
-
-   **Option 2**: Using the ADK CLI (recommended):
-   ```
-   adk run health_agent
-   ```
-
-   **Option 3**: Using the helper script:
-   ```
-   python run_health_agent.py
-   ```
-
-4. Test the health agent with a simple question:
-   ```
-   python test_health_agent.py
-   ```
-   This will run a simple test to verify that the agent is working correctly.
+The root agent in `health_agent/agent.py` uses Gemini (default model `gemini-2.0-flash`, overridable with `ROOT_AGENT_MODEL`) and delegates to specialized sub-agents. Prompts live next to each agent. This is a software prototype for general information only.
 
 ## Features
 
-- **Comprehensive Health Support**: Get assistance with nutrition, fitness, medical information, and mental wellness
-- **Specialized Expertise**: Each sub-agent has deep knowledge in its health domain
-- **Interactive Interface**: Ask questions naturally and receive detailed responses
-- **Evidence-Based Information**: All advice is grounded in established health science
-- **Powered by Gemini 2.0 Flash**: All agents use Google's advanced gemini-2.0-flash model for fast, accurate responses
+- Coordinator agent plus four domain sub-agents
+- Run via `python -m health_agent`, the ADK CLI, or `run_health_agent.py`
+- `setup_api_key.py` writes `GOOGLE_API_KEY` into a local `.env`
+- `test_health_agent.py` for a basic smoke test
 
-## System Architecture
+## Tech stack
 
-The Health Agent System uses a multi-agent architecture with:
+Python, `google-adk`, `google-generativeai`, `python-dotenv`. The default LLM is Gemini 2.0 Flash.
 
-- **Main Health Agent**: Coordinates between specialized sub-agents
-- **Nutrition Agent**: Provides dietary advice and meal planning
-- **Fitness Agent**: Offers exercise recommendations and workout plans
-- **Medical Agent**: Provides general health information and symptom assessment
-- **Mental Health Agent**: Offers wellness support and stress management techniques
+## Project structure
 
-## Important Notes
+```
+.
+├── run_health_agent.py      # Wrapper around `adk run health_agent`
+├── setup_api_key.py
+├── test_health_agent.py
+├── requirements.txt
+└── health_agent/
+    ├── agent.py             # Root agent
+    ├── __main__.py
+    ├── tools.py
+    ├── prompts.py
+    └── sub_agents/
+        ├── medical/
+        ├── mental/
+        ├── fitness/
+        └── nutrition/
+```
 
-- The system provides general information, not personalized medical advice
-- For specific medical concerns, users should consult healthcare professionals
-- The system maintains user privacy and handles health information with sensitivity
+## Setup
 
-## Detailed Documentation
+**Prerequisites:** Python 3 and a Google AI / Gemini API key.
 
-For more detailed information about the system, see the [health_agent/README.md](health_agent/README.md) file.
+```bash
+git clone https://github.com/puneetgani/EHR.git
+cd EHR
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python setup_api_key.py
+```
+
+Or create `.env` yourself:
+
+```bash
+GOOGLE_API_KEY=your_google_api_key_here
+# Optional:
+ROOT_AGENT_MODEL=gemini-2.0-flash
+```
+
+## Usage
+
+```bash
+python -m health_agent
+# or
+adk run health_agent
+# or
+python run_health_agent.py
+
+python test_health_agent.py
+```
+
+## Data & models
+
+Credentials and any patient or clinical records are not included. You must supply your own `GOOGLE_API_KEY`. No local medical datasets are shipped with this repo.
+
+## Disclaimer
+
+This project is for education and demonstration only. It is **not** a medical device and is **not for clinical use**. It does not provide professional medical advice. Consult a qualified clinician for health decisions.
 
 
-## Data and models
-
-Data, models, credentials, and any patient or clinical records are not included in this repository.
+Created by [Puneet Gani](https://github.com/puneetgani).
